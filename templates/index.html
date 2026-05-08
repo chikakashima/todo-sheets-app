@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Todoリスト</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Todoリスト</h1>
+      <a class="button" href="/new">新規追加</a>
+    </div>
+
+    {% if todos %}
+      <div class="todo-list">
+        {% for todo in todos %}
+          <div class="todo-card">
+            <div class="todo-card-header">
+              <h2>{{ todo["title"] }}</h2>
+              <a class="edit-link" href="/edit/{{ todo['id'] }}">編集</a>
+            </div>
+            <p class="content">{{ todo["content"] }}</p>
+            <p class="due-date">期日：{{ todo["due_date"] }}</p>
+            <p class="date-info">作成日：{{ todo["created_at"] }}</p>
+            <p class="date-info">更新日：{{ todo["updated_at"] }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p>まだTodoが登録されていません。</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

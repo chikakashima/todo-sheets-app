@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: #f5f7fb;
+  color: #333;
+}
+
+.container {
+  width: min(960px, 92%);
+  margin: 40px auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.button,
+button {
+  display: inline-block;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover {
+  opacity: 0.9;
+}
+
+.todo-list {
+  display: grid;
+  gap: 16px;
+}
+
+.todo-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.todo-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.todo-card h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.content {
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.due-date {
+  font-weight: bold;
+  color: #dc2626;
+}
+
+.date-info {
+  color: #777;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.edit-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.empty {
+  background: #fff;
+  padding: 32px;
+  border-radius: 14px;
+  text-align: center;
+  color: #777;
+}
+
+.form-container {
+  max-width: 640px;
+  background: #fff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+form {
+  margin-top: 24px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.back-link {
+  color: #555;
+  text-decoration: none;
+}

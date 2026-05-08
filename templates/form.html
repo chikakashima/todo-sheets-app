@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>{% if mode == "new" %}Todo新規追加{% else %}Todo編集{% endif %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container form-container">
+    <h1>{% if mode == "new" %}Todo新規追加{% else %}Todo編集{% endif %}</h1>
+
+    {% if mode == "new" %}
+      <form action="/create" method="post">
+    {% else %}
+      <form action="/update/{{ todo.id }}" method="post">
+    {% endif %}
+
+      <label for="title">タイトル</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        value="{% if todo %}{{ todo.title }}{% endif %}"
+        required
+      >
+
+      <label for="content">内容</label>
+      <textarea
+        id="content"
+        name="content"
+        rows="6"
+        required
+      >{% if todo %}{{ todo.content }}{% endif %}</textarea>
+
+      <label for="due_date">期日</label>
+      <input
+        type="date"
+        id="due_date"
+        name="due_date"
+        value="{% if todo %}{{ todo.due_date }}{% endif %}"
+        required
+      >
+
+      <div class="form-actions">
+        <button type="submit">
+          {% if mode == "new" %}登録する{% else %}更新する{% endif %}
+        </button>
+        <a class="back-link" href="/">戻る</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
