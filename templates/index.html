@@ -8,22 +8,49 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>Todoリスト</h1>
+      <div>
+        <h1>Todoリスト</h1>
+        <p class="lead">Googleスプレッドシート連携のTodo管理アプリ</p>
+      </div>
       <a class="button" href="/new">新規追加</a>
+    </div>
+
+    {% if message %}
+      <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <div class="toolbar">
+      <div class="sort-links">
+        <span>並び替え：</span>
+        <a href="/?sort=created_at" class="{% if sort == 'created_at' %}active{% endif %}">登録順</a>
+        <a href="/?sort=due_date" class="{% if sort == 'due_date' %}active{% endif %}">期日順</a>
+        <a href="/?sort=importance" class="{% if sort == 'importance' %}active{% endif %}">重要度順</a>
+      </div>
+
+      <form action="/notify" method="post">
+        <button type="submit" class="line-button">期限が近いTodoをLINE通知</button>
+      </form>
     </div>
 
     {% if todos %}
       <div class="todo-list">
         {% for todo in todos %}
-          <div class="todo-card">
+          <div class="todo-card importance-{{ todo['importance'] }}">
             <div class="todo-card-header">
-              <h2>{{ todo["title"] }}</h2>
+              <div>
+                <span class="badge">重要度：{{ todo["importance"] }}</span>
+                <h2>{{ todo["title"] }}</h2>
+              </div>
               <a class="edit-link" href="/edit/{{ todo['id'] }}">編集</a>
             </div>
+
             <p class="content">{{ todo["content"] }}</p>
-            <p class="due-date">期日：{{ todo["due_date"] }}</p>
-            <p class="date-info">作成日：{{ todo["created_at"] }}</p>
-            <p class="date-info">更新日：{{ todo["updated_at"] }}</p>
+
+            <div class="meta">
+              <p class="due-date">期日：{{ todo["due_date"] }}</p>
+              <p class="date-info">作成日：{{ todo["created_at"] }}</p>
+              <p class="date-info">更新日：{{ todo["updated_at"] }}</p>
+            </div>
           </div>
         {% endfor %}
       </div>

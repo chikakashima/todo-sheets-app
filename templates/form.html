@@ -12,7 +12,7 @@
     {% if mode == "new" %}
       <form action="/create" method="post">
     {% else %}
-      <form action="/update/{{ todo.id }}" method="post">
+      <form action="/update/{{ todo['id'] }}" method="post">
     {% endif %}
 
       <label for="title">タイトル</label>
@@ -20,7 +20,7 @@
         type="text"
         id="title"
         name="title"
-        value="{% if todo %}{{ todo.title }}{% endif %}"
+        value="{% if todo %}{{ todo['title'] }}{% endif %}"
         required
       >
 
@@ -30,16 +30,23 @@
         name="content"
         rows="6"
         required
-      >{% if todo %}{{ todo.content }}{% endif %}</textarea>
+      >{% if todo %}{{ todo['content'] }}{% endif %}</textarea>
 
       <label for="due_date">期日</label>
       <input
         type="date"
         id="due_date"
         name="due_date"
-        value="{% if todo %}{{ todo.due_date }}{% endif %}"
+        value="{% if todo %}{{ todo['due_date'] }}{% endif %}"
         required
       >
+
+      <label for="importance">重要度</label>
+      <select id="importance" name="importance" required>
+        <option value="高" {% if todo and todo['importance'] == '高' %}selected{% endif %}>高</option>
+        <option value="中" {% if not todo or todo['importance'] == '中' %}selected{% endif %}>中</option>
+        <option value="低" {% if todo and todo['importance'] == '低' %}selected{% endif %}>低</option>
+      </select>
 
       <div class="form-actions">
         <button type="submit">

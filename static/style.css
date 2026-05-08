@@ -19,11 +19,17 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  gap: 16px;
 }
 
 h1 {
   margin: 0;
   font-size: 32px;
+}
+
+.lead {
+  margin: 8px 0 0;
+  color: #6b7280;
 }
 
 .button,
@@ -44,6 +50,56 @@ button:hover {
   opacity: 0.9;
 }
 
+.message {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sort-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sort-links span {
+  font-weight: bold;
+}
+
+.sort-links a {
+  color: #2563eb;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+}
+
+.sort-links a.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.line-button {
+  background: #06c755;
+}
+
 .todo-list {
   display: grid;
   gap: 16px;
@@ -54,6 +110,19 @@ button:hover {
   border-radius: 14px;
   padding: 22px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-left: 8px solid #d1d5db;
+}
+
+.todo-card.importance-高 {
+  border-left-color: #ef4444;
+}
+
+.todo-card.importance-中 {
+  border-left-color: #f59e0b;
+}
+
+.todo-card.importance-低 {
+  border-left-color: #10b981;
 }
 
 .todo-card-header {
@@ -64,8 +133,18 @@ button:hover {
 }
 
 .todo-card h2 {
-  margin: 0 0 12px;
+  margin: 10px 0 12px;
   font-size: 22px;
+}
+
+.badge {
+  display: inline-block;
+  background: #f3f4f6;
+  color: #374151;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 .content {
@@ -73,9 +152,16 @@ button:hover {
   white-space: pre-wrap;
 }
 
+.meta {
+  margin-top: 14px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+}
+
 .due-date {
   font-weight: bold;
   color: #dc2626;
+  margin: 0 0 8px;
 }
 
 .date-info {
@@ -119,12 +205,14 @@ label {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   padding: 12px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 16px;
+  background: #fff;
 }
 
 textarea {
@@ -141,4 +229,20 @@ textarea {
 .back-link {
   color: #555;
   text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .line-button {
+    width: 100%;
+  }
 }
